@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dayfall War Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand-lockup">
+          <div class="brand-mark">D</div>
+          <div>
+            <p class="eyebrow">The Unicorn Syndicate</p>
+            <h1>Dayfall War Room</h1>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <a href="#overview" class="active">Overview</a>
+          <a href="#integrations">Integrations</a>
+          <a href="#vendors">Vendors</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#marketing">Marketing</a>
+          <a href="#risks">Risks</a>
+          <a href="#brief">Executive Brief</a>
+        </nav>
+        <div class="deck-card">
+          <span>Program Deck</span>
+          <a href="https://docs.google.com/presentation/d/14qfFPJpl1f2FZiKo7NiHZC8YQQPnO-O1np8wMv0e4Eo/edit?usp=sharing" target="_blank" rel="noreferrer">Open deck</a>
+        </div>
+      </aside>
+
+      <main>
+        <section class="hero" id="overview">
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="horizon"></div>
+            <div class="grid-lines"></div>
+            <div class="skyline">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="audio-bars">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="hero-content">
+            <p class="eyebrow">Sunset house music experience</p>
+            <h2>Dayfall</h2>
+            <p class="tagline">Between Day and Night. This is where we meet.</p>
+            <div class="hero-meta">
+              <span>San Francisco</span>
+              <span>The Pearl SF</span>
+              <span>June 27</span>
+              <span>6 PM-12 AM</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Event metrics">
+          <article class="metric-card">
+            <span>Target Attendance</span>
+            <strong>300-400</strong>
+            <small>Premium sunset crowd</small>
+          </article>
+          <article class="metric-card">
+            <span>Rooftop Programming</span>
+            <strong id="djCount">-- DJs</strong>
+            <small>Golden hour into night</small>
+          </article>
+          <article class="metric-card">
+            <span>Downstairs</span>
+            <strong>3 pillars</strong>
+            <small>Painting, DJ set, afterparty</small>
+          </article>
+          <article class="metric-card">
+            <span>Current Readiness</span>
+            <strong id="readinessScore">--%</strong>
+            <small>Based on open loops</small>
+          </article>
+        </section>
+
+        <section class="section-header">
+          <div>
+            <p class="eyebrow">Command Center</p>
+            <h3>Event Overview</h3>
+          </div>
+          <button class="ghost-button" data-reset>Reset sample data</button>
+        </section>
+
+        <section class="overview-grid">
+          <article class="panel">
+            <h4>Program Notes</h4>
+            <div class="detail-list">
+              <div><span>Event name</span><strong>Dayfall</strong></div>
+              <div><span>Location</span><strong>San Francisco</strong></div>
+              <div><span>Venue</span><strong>The Pearl SF</strong></div>
+              <div><span>Date</span><strong>June 27</strong></div>
+              <div><span>Time</span><strong>6 PM-12 AM</strong></div>
+              <div><span>Audience</span><strong>300-400 people</strong></div>
+            </div>
+          </article>
+          <article class="panel">
+            <h4>Priority Focus</h4>
+            <div id="priorityFocus" class="focus-list"></div>
+          </article>
+          <article class="panel">
+            <h4>Ownership Snapshot</h4>
+            <div id="ownershipSnapshot" class="owner-bars"></div>
+          </article>
+        </section>
+
+        <section class="section-header" id="integrations">
+          <div>
+            <p class="eyebrow">Source of Truth</p>
+            <h3>Google Sheets</h3>
+          </div>
+          <span class="risk-count" id="sheetsStatus">Local data active</span>
+        </section>
+        <section class="panel integrations-panel">
+          <div class="integration-fields">
+            <label>
+              <span>Spreadsheet ID or URL</span>
+              <input id="sheetIdInput" type="text" placeholder="Already set for Dayfall" />
+            </label>
+            <label>
+              <span>Vendors tab gid</span>
+              <input id="vendorsGidInput" type="text" placeholder="0" />
+            </label>
+            <label>
+              <span>Timeline tab gid</span>
+              <input id="timelineGidInput" type="text" placeholder="123456789" />
+            </label>
+            <label>
+              <span>Marketing tab gid</span>
+              <input id="marketingGidInput" type="text" placeholder="987654321" />
+            </label>
+          </div>
+          <div class="integration-actions">
+            <button class="ghost-button" id="useDefaultSheet">Use Dayfall CSVs</button>
+            <button class="ghost-button" id="saveSheetConfig">Save source</button>
+            <button class="accent-button" id="syncSheets">Sync from Sheets</button>
+            <button class="ghost-button" data-export="vendors">Export vendors CSV</button>
+            <button class="ghost-button" data-export="timeline">Export timeline CSV</button>
+            <button class="ghost-button" data-export="marketing">Export marketing CSV</button>
+          </div>
+        </section>
+
+        <section class="section-header" id="vendors">
+          <div>
+            <p class="eyebrow">Vendor Tracker</p>
+            <h3>Vendors + Production Partners</h3>
+          </div>
+          <button class="accent-button" data-add="vendor">Add vendor</button>
+        </section>
+        <section class="panel table-panel">
+          <div class="table-toolbar">
+            <input id="vendorSearch" type="search" placeholder="Search vendors, owners, categories..." />
+            <select id="vendorFilter" aria-label="Filter vendors by status">
+              <option value="all">All statuses</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="In review">In review</option>
+              <option value="Outreach">Outreach</option>
+              <option value="Needs decision">Needs decision</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vendor</th>
+                  <th>Category</th>
+                  <th>Owner</th>
+                  <th>Status</th>
+                  <th>Contract</th>
+                  <th>Payment</th>
+                  <th>Insurance</th>
+                  <th>Key Notes</th>
+                  <th>Next Action</th>
+                </tr>
+              </thead>
+              <tbody id="vendorRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-header" id="timeline">
+          <div>
+            <p class="eyebrow">Programming Timeline</p>
+            <h3>Run of Show</h3>
+          </div>
+          <button class="accent-button" data-add="timeline">Add timeline item</button>
+        </section>
+        <section class="timeline-board" id="timelineBoard"></section>
+
+        <section class="section-header" id="marketing">
+          <div>
+            <p class="eyebrow">Marketing Rollout</p>
+            <h3>Launch Calendar</h3>
+          </div>
+          <button class="accent-button" data-add="marketing">Add marketing item</button>
+        </section>
+        <section class="marketing-grid" id="marketingGrid"></section>
+
+        <section class="section-header" id="risks">
+          <div>
+            <p class="eyebrow">Risks + Open Loops</p>
+            <h3>Automatic Watchlist</h3>
+          </div>
+          <span class="risk-count" id="riskCount">0 open loops</span>
+        </section>
+        <section class="risk-grid" id="riskGrid"></section>
+
+        <section class="section-header" id="brief">
+          <div>
+            <p class="eyebrow">Weekly Summary</p>
+            <h3>Executive Brief</h3>
+          </div>
+          <button class="ghost-button" id="copyBrief">Copy brief</button>
+        </section>
+        <section class="brief-grid" id="briefGrid"></section>
+      </main>
+    </div>
+
+    <dialog id="editDialog">
+      <form method="dialog" id="editForm">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow" id="modalEyebrow">Edit</p>
+            <h3 id="modalTitle">Update item</h3>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close">x</button>
+        </div>
+        <div id="formFields" class="form-grid"></div>
+        <div class="modal-actions">
+          <button class="ghost-button" value="cancel">Cancel</button>
+          <button class="accent-button" id="saveItem" value="default">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
